@@ -1,7 +1,5 @@
-package com.dxyc.zwkfb
+package com.dxyc.zwkfb.日期
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
@@ -37,14 +35,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import kotlinx.datetime.*
+import kotlin.math.abs
 
 /**
  * 通用滚轮选择器
  * @param items 选项列表
  * @param selectedIndex 当前选中索引
  * @param onSelected 选中回调
+ * @param modifier 修饰符
  * @param itemHeight 每一项高度
  * @param visibleItemsCount 可视区域显示几项（建议奇数）
  */
@@ -72,7 +71,7 @@ fun WheelPicker(
             val layoutInfo = listState.layoutInfo
             val viewportCenter = layoutInfo.viewportStartOffset + layoutInfo.viewportSize.height / 2
             layoutInfo.visibleItemsInfo.minByOrNull {
-                kotlin.math.abs((it.offset + it.size / 2) - viewportCenter)
+                abs((it.offset + it.size / 2) - viewportCenter)
             }?.index ?: safeIndex
         }
     }
@@ -100,7 +99,7 @@ fun WheelPicker(
             modifier = Modifier.fillMaxWidth()
         ) {
             itemsIndexed(items) { index, item ->
-                val distance = kotlin.math.abs(index - centerIndex)
+                val distance = abs(index - centerIndex)
                 // 距离中心越远，透明度和缩放越小，营造 3D 滚轮感
                 val alpha = (1f - distance / (halfVisible + 1f)).coerceIn(0.3f, 1f)
                 val scale = (1f - distance / (halfVisible + 1f) * 0.2f).coerceIn(0.8f, 1f)
@@ -182,16 +181,27 @@ fun WheelPicker(
 }
 
 /**
+ * 辅助方法：获取某年某月有多少天
+ */
+private fun getDaysInMonth(year: Int, month: Int): Int {
+    // 利用下个月的第一天减去一天，即可得到当前月的最后一天（天数）
+    val nextMonth = if (month == 12) 1 else month + 1
+    val nextYear = if (month == 12) year + 1 else year
+    return LocalDate(nextYear, nextMonth, 1).minus(1, DateTimeUnit.DAY).dayOfMonth
+}
+
+/**
  * 日期滚轮选择器（年月日）
+ * @param modifier 修饰符
  * @param startDate 初始日期
  * @param onDateSelected 日期选中回调
  * @param yearRange 年份范围
  */
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun DateWheelPicker(
+private fun DateWheelPicker(
     modifier: Modifier = Modifier,
-    startDate: LocalDate = LocalDate.now(),
+    // 使用 kotlin.time 获取当前日期
+    startDate: LocalDate = kotlin.time.Clock.System.todayIn(TimeZone.currentSystemDefault()),
     onDateSelected: (LocalDate) -> Unit,
     yearRange: IntRange = 1900..2100,
 ) {
@@ -200,20 +210,20 @@ fun DateWheelPicker(
     val years = remember(yearRange) { yearRange.map { "${it}年" } }
     val months = remember { (1..12).map { "${it}月" } }
 
-    // 根据当前选中年月动态计算天数
-    val daysInMonth by remember(selectedDate) {
-        derivedStateOf { selectedDate.lengthOfMonth() }
+    // 动态计算当月天数
+    val daysInMonth = remember(selectedDate.year, selectedDate.monthNumber) {
+        getDaysInMonth(selectedDate.year, selectedDate.monthNumber)
     }
     val days = remember(daysInMonth) { (1..daysInMonth).map { "${it}日" } }
 
     val yearIndex = selectedDate.year - yearRange.first
-    val monthIndex = selectedDate.monthValue - 1
+    val monthIndex = selectedDate.monthNumber - 1
     val dayIndex = (selectedDate.dayOfMonth - 1).coerceIn(0, days.lastIndex.coerceAtLeast(0))
 
     // 当月份变化导致日期越界时（如 1月31日 切到 2月），自动修正日期
     LaunchedEffect(daysInMonth) {
         if (selectedDate.dayOfMonth > daysInMonth) {
-            val adjusted = selectedDate.withDayOfMonth(daysInMonth)
+            val adjusted = LocalDate(selectedDate.year, selectedDate.monthNumber, daysInMonth)
             selectedDate = adjusted
             onDateSelected(adjusted)
         }
@@ -230,7 +240,10 @@ fun DateWheelPicker(
             items = years,
             selectedIndex = yearIndex,
             onSelected = {
-                val newDate = selectedDate.withYear(yearRange.first + it)
+                val newYear = yearRange.first + it
+                // 切换年份时，防止日期越界（比如闰年切平年）
+                val maxDays = getDaysInMonth(newYear, selectedDate.monthNumber)
+                val newDate = LocalDate(newYear, selectedDate.monthNumber, selectedDate.dayOfMonth.coerceAtMost(maxDays))
                 selectedDate = newDate
                 onDateSelected(newDate)
             },
@@ -241,7 +254,10 @@ fun DateWheelPicker(
             items = months,
             selectedIndex = monthIndex,
             onSelected = {
-                val newDate = selectedDate.withMonth(it + 1)
+                val newMonth = it + 1
+                // 切换月份时，防止日期越界（如 1月31日 -> 2月）
+                val maxDays = getDaysInMonth(selectedDate.year, newMonth)
+                val newDate = LocalDate(selectedDate.year, newMonth, selectedDate.dayOfMonth.coerceAtMost(maxDays))
                 selectedDate = newDate
                 onDateSelected(newDate)
             },
@@ -252,7 +268,7 @@ fun DateWheelPicker(
             items = days,
             selectedIndex = dayIndex,
             onSelected = {
-                val newDate = selectedDate.withDayOfMonth(it + 1)
+                val newDate = LocalDate(selectedDate.year, selectedDate.monthNumber, it + 1)
                 selectedDate = newDate
                 onDateSelected(newDate)
             },
@@ -261,20 +277,21 @@ fun DateWheelPicker(
     }
 }
 
-
-@RequiresApi(Build.VERSION_CODES.O)
-@Preview(showBackground = true)
+@Preview
 @Composable
 fun DateWheelPickerPreview() {
     MaterialTheme {
         Surface {
-            var date by remember { mutableStateOf(LocalDate.now()) }
+            // 使用 kotlin.time 获取当前时间
+            var date by remember { mutableStateOf(kotlin.time.Clock.System.todayIn(TimeZone.currentSystemDefault())) }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 DateWheelPicker(
                     onDateSelected = { date = it }
                 )
+                // 手动格式化字符串，替代 DateTimeFormatter
+                val formattedDate = "${date.year}年${date.monthNumber.toString().padStart(2, '0')}月${date.dayOfMonth.toString().padStart(2, '0')}日"
                 Text(
-                    text = "选中: ${date.format(DateTimeFormatter.ofPattern("yyyy年MM月dd日"))}",
+                    text = "选中: $formattedDate",
                     modifier = Modifier.padding(5.dp),
                     style = MaterialTheme.typography.titleMedium
                 )

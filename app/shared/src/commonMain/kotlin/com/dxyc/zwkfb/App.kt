@@ -1,7 +1,16 @@
 package com.dxyc.zwkfb
 
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.CapturedAnimatedVisibility
 import androidx.compose.animation.core.TransitionState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,6 +19,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -36,7 +49,17 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import androidx.window.core.layout.WindowSizeClass
-import com.mikepenz.markdown.m3.Markdown
+import com.adamglin.compose.markdown.compose.Markdown
+import com.adamglin.compose.markdown.compose.MarkdownColors
+import com.adamglin.compose.markdown.compose.MarkdownTheme
+import com.adamglin.compose.markdown.compose.markdown
+import com.adamglin.compose.markdown.compose.rememberMarkdownState
+import com.zwkfb.Greeting
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import org.jetbrains.compose.resources.painterResource
+import zwkfbcs.app.shared.generated.resources.Res
+import zwkfbcs.app.shared.generated.resources.compose_multiplatform
 
 @Composable
 @Preview
@@ -46,7 +69,9 @@ fun App() {
         Column(
             modifier = Modifier
                 .safeContentPadding()
-                .fillMaxSize(),
+                .fillMaxSize()
+//                .verticalScroll(rememberScrollState())
+            ,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             轮廓安全文本字段限制长度为100()
@@ -56,10 +81,27 @@ fun App() {
                 }
             ) { Text("显示信息对话框") }
 //            AdaptiveLayoutExample()
-            Markdown("# 你好")
 
+            val responseFlow: Flow<String> = flow {
+                // 模拟从 LLM 接口逐段接收
+                emit("# 标题\n")
+                emit("这是**第一段**。\n")
+                emit("- 列表项 1\n")
+                emit("- 列表项 2\n")
+                // ...
+            }
+            val markdown = """
+                # 标题
+                这是**第一段**。
+                - 列表项 1
+                - 列表项 2
+            """.trimIndent()
+            Message(markdown)
+
+            StreamingReply(responseFlow)
+            SimpleMonthCalendar()
+            LongReply(responseFlow)
         }
-
 
         if (显示信息对话框){
 //            信息对话框(
@@ -137,3 +179,39 @@ fun AdaptiveLayoutExample() {
 //
 //    }
 //}
+
+@Composable
+fun Message(content: String) {
+    MarkdownTheme(
+        colors = if (isSystemInDarkTheme()) MarkdownColors.Dark else MarkdownColors.Light
+    ) {
+        SelectionContainer {
+            Markdown(content)
+        }
+    }
+}
+
+@Composable
+fun StreamingReply(chunks: Flow<String>) {
+    val state = rememberMarkdownState()
+    LaunchedEffect(chunks) {
+        state.reset()
+        chunks.collect { state.append(it) }
+        state.finish()
+    }
+    Markdown(state.document)
+}
+
+// 长文档：每个顶层块对应一个惰性项，以 `key` 加上该块的稳定 ID 作为键。
+@Composable
+fun LongReply(chunks: Flow<String>) {
+    val state = rememberMarkdownState()
+    LaunchedEffect(chunks) {
+        state.reset()
+        chunks.collect { state.append(it) }
+        state.finish()
+    }
+    LazyColumn {
+        markdown(state.document, key = "reply")
+    }
+}

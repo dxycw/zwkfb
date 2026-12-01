@@ -30,10 +30,6 @@ kotlin {
             enable = true
         }
 
-//        aarMetadata {
-//            minCompileSdk = 37  // 但这对上游依赖无效
-//        }
-
         compilerOptions {
             jvmTarget = JvmTarget.JVM_11
         }
@@ -46,7 +42,6 @@ kotlin {
     }
 
     listOf(
-//        iosX64(),
         iosArm64(),
         iosSimulatorArm64()
     ).forEach { iosTarget ->
@@ -87,6 +82,7 @@ kotlin {
                 api(libs.compose.uiToolingPreview)
                 api(libs.compose.uiGraphics)
                 api(libs.compose.components.resources)
+
                 // 图标库，包含 org.jetbrains.compose.material:material-icons-core 里面的图标
                 api(libs.compose.material.iconsExtended)
 
@@ -125,32 +121,6 @@ kotlin {
 
                 //===================================================================
 
-//                // 是 Kotlin Multiplatform 版本的 CommonMark Markdown 解析与渲染库
-//                api(libs.feiyin0719.commonmark)
-//                // 是 Kotlin Multiplatform 版本的 CommonMark Markdown 自动将网址转换为链接
-//                api(libs.feiyin0719.commonmark.ext.autolink)
-//                // GFM 删除线 （~~text~~)
-//                api(libs.feiyin0719.commonmark.ext.gfm.strikethrough)
-//                // GFM表
-//                api(libs.feiyin0719.commonmark.ext.gfm.tables)
-//                // 脚注参考与定义
-//                api(libs.feiyin0719.commonmark.ext.footnotes)
-//                // 生成标题属性id
-//                api(libs.feiyin0719.commonmark.ext.heading.anchor)
-//                // 插入/划线文本（++text++)
-//                api(libs.feiyin0719.commonmark.ext.ins)
-//                // 图片上的自定义属性
-//                api(libs.feiyin0719.commonmark.ext.image.attributes)
-//                // 任务列表（- [x] done)
-//                api(libs.feiyin0719.commonmark.ext.task.list.items)
-//                // 文档顶部的 YAML 元数据
-//                api(libs.feiyin0719.commonmark.ext.yaml.front.matter)
-
-                // 是 JetBrains 官方用 Kotlin 编写的 Markdown 解析库
-                api(libs.jetbrains.markdown)
-                // 是 Kotlin Multiplatform 语法高亮引擎
-                api(libs.snipme.highlights)
-
 //                // KMP Markdown
 //                api("io.github.huarangmeng:markdown-parser:1.5.3")
 //                api("io.github.huarangmeng:markdown-runtime:1.5.3")
@@ -159,15 +129,24 @@ kotlin {
 //                api("io.github.huarangmeng:codehighlight-parser:1.1.2")
 //                api("io.github.huarangmeng:codehighlight-render:1.1.2")
 //
-//                // Compose Markdown
-//                api("com.adamglin.compose.markdown:markdown-core:0.1.5")
-//                api("com.adamglin.compose.markdown:markdown-compose:0.1.5")
-//
 //                // Compose Rich Editor
 //                api("com.mohamedrejeb.richeditor:richeditor-compose:1.1.0")
 
+                //===================================================================
+
                 // 是一个为 Compose Multiplatform 设计的 Markdown 解析器，它能让开发者用一套代码在多平台现 Markdown 解析功能。
-                api(libs.dxycw.markdown)
+                api(libs.dxycw.markdown.renderer)
+
+                // 是一个专为“流式输出”场景设计的 Kotlin Multiplatform Markdown 渲染库。它的核心使命非常聚焦：高效、增量地渲染像 LLM 聊天回复那样，以“仅追加”（append-only）方式到达的 Markdown 文本。
+                api(libs.adamglin.markdown.compose)
+
+                //===================================================================
+
+                // 是一个为 Compose Multiplatform 设计的时间库，它能让开发者用一套代码在多平台现时间功能。
+                api(libs.dxycw.tyme)
+
+//                // 是一个高度可定制的 Compose Multiplatform 日历库: https://github.com/kizitonwose/Calendar
+//                api("com.kizitonwose.calendar:compose-multiplatform:2.10.1")
 
                 //===================================================================
 
@@ -193,7 +172,7 @@ kotlin {
 
                 //===================================================================
 
-                // 是一个为 Compose Multiplatform 设计的条形码扫描库，它能让开发者用一套代码在多平台现扫码功能。
+                // 是一个为 Compose Multiplatform 设计的条形码扫描库，它能让开发者用一套代码在多平台现扫码功能。 : https://github.com/ismai117/KScan
                 api(libs.ismai117.kScan)
 
                 //===================================================================
@@ -203,9 +182,6 @@ kotlin {
 //                implementation("io.coil-kt.coil3:coil-network-ktor3:3.6.3")
 //                implementation("io.coil-kt.coil3:coil-svg:3.5.0")
 
-//                // 是一个高度可定制的 Compose Multiplatform 日历库
-//                // https://github.com/kizitonwose/Calendar
-//                api("com.kizitonwose.calendar:compose-multiplatform:2.10.1")
             }
         }
 
@@ -244,8 +220,8 @@ kotlin {
 
                 //===================================================================
 
-                // multiplatform-markdown-renderer
-                compileOnly("io.coil-kt:coil-compose:2.7.0")
+//                // multiplatform-markdown-renderer
+//                compileOnly("io.coil-kt:coil-compose:2.7.0")
 
                 // 是 AndroidX Startup 库的核心模块，用于统一管理应用启动时的第三方库初始化。
                 compileOnly("androidx.startup:startup-runtime:1.2.0")
@@ -355,24 +331,19 @@ kotlin {
 
         iosMain {
             dependencies {
-                // Compose Markdown Multiplatform
-//                implementation("io.ktor:ktor-client-darwin:3.6.0")
+
             }
         }
 
         jsMain {
             dependencies {
                 api(libs.wrappers.browser)
-
-                // Compose Markdown Multiplatform
-//                implementation("io.ktor:ktor-client-js-js:3.6.0")
             }
         }
 
         wasmJsMain {
             dependencies {
-                // Compose Markdown Multiplatform
-//                implementation("io.ktor:ktor-client-js-wasm-js:3.6.0")
+
             }
         }
 

@@ -77,30 +77,29 @@ kotlin {
                 // 是 MultiWeb —— 一个面向 Kotlin Multiplatform (KMP) 的原生 WebView 组件库。
                 exclude("io.github.generalio.multiweb", "webview-compose")
 
-                // 是 Kotlin Multiplatform 版本的 CommonMark Markdown 解析与渲染库
-                exclude("io.github.feiyin0719", "commonmark")
+                //============================================================================
 
+//                // 是一个为 Compose Multiplatform 设计的 Markdown 解析器，它能让开发者用一套代码在多平台现 Markdown 解析功能。
+//                // 如果注销掉，com.mikepenz的multiplatform-markdown-renderer不能用
+//                exclude("io.github.dxycw", "markdown-renderer")
+//
 //                // 是 JetBrains 官方用 Kotlin 编写的 Markdown 解析库
 //                exclude("org.jetbrains", "markdown")
 //                // 是 Kotlin Multiplatform 语法高亮引擎
 //                exclude("dev.snipme", "highlights")
 
+//                // 是由 Adam Glin 开发的一个 Compose Multiplatform（KMP）Markdown 渲染库
+//                exclude("com.adamglin.compose.markdown", "markdown-core")
+//                // 是由 Adam Glin 开发的一个 Compose Multiplatform（KMP）Markdown 渲染库
+//                exclude("com.adamglin.compose.markdown", "markdown-compose")
+//
+//                // 是 Kotlin Multiplatform 版本的 CommonMark Markdown 解析与渲染库
+//                exclude("io.github.feiyin0719", "commonmark")
+
                 //============================================================================
 
-                // 是一个为 Compose Multiplatform 设计的 Markdown 解析器，它能让开发者用一套代码在多平台现 Markdown 解析功能。
-                // 如果注销掉，com.mikepenz的multiplatform-markdown-renderer不能用
-//                exclude("io.github.dxycw", "markdown")
-
-//                // 是由 Mike Penz 开发的一个 Kotlin Multiplatform（KMP）Markdown 渲染库
-//                exclude("com.mikepenz", "multiplatform-markdown-renderer")
-                // 是由 Mike Penz 开发的一个 Kotlin Multiplatform（KMP）Markdown 渲染库的 M2 版本
-                exclude("com.mikepenz", "multiplatform-markdown-renderer-m2")
-//                // 是由 Mike Penz 开发的一个 Kotlin Multiplatform（KMP）Markdown 渲染库的 M3 版本
-//                exclude("com.mikepenz", "multiplatform-markdown-renderer-m3")
-                // 是由 Mike Penz 开发的一个 Kotlin Multiplatform（KMP）Markdown 渲染库的 Coil3 版本
-                exclude("com.mikepenz", "multiplatform-markdown-renderer-coil3")
-                // 是由 Mike Penz 开发的一个 Kotlin Multiplatform（KMP）Markdown 渲染库的 Code 版本
-                exclude("com.mikepenz", "multiplatform-markdown-renderer-code")
+//                // 是一个为 Compose Multiplatform 设计的时间库，它能让开发者用一套代码在多平台现时间功能。
+//                exclude("io.github.dxycw", "tyme")
 
                 //============================================================================
 

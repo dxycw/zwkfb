@@ -7,11 +7,18 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.gestures.FlingBehavior
+import androidx.compose.foundation.gestures.ScrollScope
+import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -32,7 +39,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.window.core.layout.WindowSizeClass
 import com.dxyc.zwkfb.ui.theme.AppTheme
-import com.mikepenz.markdown.m3.Markdown
+import com.mikepenz.markdown.m2.Markdown
+import com.mikepenz.markdown.model.rememberMarkdownState
+
 //import com.zwkfb.markdownBottomSheetHeight
 //import 安卓x.组合.基础.布局.列
 //import 安卓x.组合.材质3.扩展悬浮操作按钮
@@ -50,10 +59,11 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Preview
 @Composable
 fun Home() {
-    AppTheme{
+    AppTheme {
         val 上下文 = LocalActivity.current
 //        脚手架(
 //            修饰符 = Modifier.fillMaxSize(),
@@ -95,8 +105,65 @@ fun Home() {
 ////                        else -> NavEntry(key){ Text("其他") }
 ////                    }
 ////                }
-//
+
                 App()
+//        Column(
+//            modifier = Modifier.fillMaxSize()
+//        ) {
+//            var isBottomSheetOpen by remember { mutableStateOf(false) }
+//            Button(
+//                onClick = {
+//                    isBottomSheetOpen = true
+//                }
+//            ) { Text("显示") }
+//            if (isBottomSheetOpen) {
+//                ModalBottomSheet(
+//                    onDismissRequest = {
+//                        isBottomSheetOpen = false
+//                    }
+//                ) {
+//                    val markdown =
+//                        """
+//                            # 这是一个标题
+//                            ## 这是一个标题
+//                            ### 这是一个标题
+//                            #### 这是一个标题
+//                            ##### 这是一个标题
+//
+//                            这是一个段落
+//
+//                            * 这是一个列表项
+//                            * 这是一个列表项
+//                            * 这是一个列表项
+//                            * 这是一个列表项
+//
+//                            - 这是一个列表项
+//                            - 这是一个列表项
+//                            - 这是一个列表项
+//                            - 这是一个列表项
+//
+//                            **这是一个加粗的段落**
+//
+//                            > 这是一个引用的段落
+//
+//                            + 这是一个列表项
+//
+//                        """.trimIndent()
+//                    val markdownState = rememberMarkdownState(
+//                        content = markdown,
+//                        immediate = true
+//                    )
+//                    Markdown(
+//                        markdownState = markdownState,
+//                        modifier = Modifier
+//                            .verticalScroll(
+//                                state = rememberScrollState(),
+//                            ),
+//                    )
+//                }
+//            }
+//        }
+
 //            }
 //        }
     }

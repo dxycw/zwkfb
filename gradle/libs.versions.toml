@@ -10,28 +10,27 @@ androidx-espresso = "3.7.0"
 androidx-lifecycle = "2.11.0"
 androidx-testExt = "1.3.0"
 androidx-testRunner = "1.7.0"
-composeMultiplatform = "1.13.0-beta02"
+composeMultiplatform = "1.13.0"
 junit = "4.13.2"
 kotlin = "2.4.21"
 kotlin-wrappers = "2026.11.0"
 kotlinx-coroutines = "1.11.0"
-ktor = "3.6.1"
-logback = "1.6.6"
-material3 = "1.13.0-beta02"
+ktor = "3.6.2"
+logback = "1.6.8"
+material3 = "1.13.0"
 kotlinStdlib = "2.4.21"
 core = "1.7.0"
 
 material-iconsExtended = "1.7.3"
 androidx-navigationCompose = "2.10.0"
 androidx-navigation3Ui = "1.2.0"
-kotlinx-serialization = "1.12.0"
+kotlinx-serialization = "1.13.0"
 generalio-multiweb = "0.2.12"
-feiyin0719-commonmark = "0.0.2"
-jetbrains-markdown = "0.7.18"
-snipme-highlights = "1.2.0"
-dxycw-markdown = "1.1.0"
+dxycw-markdown-renderer = "1.0.0"
+adamglin-markdown = "2.1.0"
+dxycw-tyme = "1.0.0"
 kdroidfilter-composemediaplayer = "0.11.4"
-ismoy-imagepickerkmp = "1.1.7"
+ismoy-imagepickerkmp = "1.1.9"
 ismoy-imagepickerkmp-scanner = "1.0.0"
 ismai117-kScan = "0.10.0"
 dev-jna = "5.19.1"
@@ -79,21 +78,10 @@ ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
 ## ----------------------------------------------------------------
 generalio-multiweb = { module = "io.github.generalio.multiweb:webview-compose", version.ref = "generalio-multiweb" }
 ## ----------------------------------------------------------------
-feiyin0719-commonmark = { module = "io.github.feiyin0719:commonmark", version.ref = "feiyin0719-commonmark" }
-feiyin0719-commonmark-ext-autolink = { module = "io.github.feiyin0719:commonmark-ext-autolink", version.ref = "feiyin0719-commonmark" }
-feiyin0719-commonmark-ext-gfm-strikethrough = { module = "io.github.feiyin0719:commonmark-ext-gfm-strikethrough", version.ref = "feiyin0719-commonmark" }
-feiyin0719-commonmark-ext-gfm-tables = { module = "io.github.feiyin0719:commonmark-ext-gfm-tables", version.ref = "feiyin0719-commonmark" }
-feiyin0719-commonmark-ext-footnotes = { module = "io.github.feiyin0719:commonmark-ext-footnotes", version.ref = "feiyin0719-commonmark" }
-feiyin0719-commonmark-ext-heading-anchor = { module = "io.github.feiyin0719:commonmark-ext-heading-anchor", version.ref = "feiyin0719-commonmark" }
-feiyin0719-commonmark-ext-ins = { module = "io.github.feiyin0719:commonmark-ext-ins", version.ref = "feiyin0719-commonmark" }
-feiyin0719-commonmark-ext-image-attributes = { module = "io.github.feiyin0719:commonmarkext-image-attributes", version.ref = "feiyin0719-commonmark" }
-feiyin0719-commonmark-ext-task-list-items = { module = "io.github.feiyin0719:commonmark-ext-task-list-items", version.ref = "feiyin0719-commonmark" }
-feiyin0719-commonmark-ext-yaml-front-matter = { module = "io.github.feiyin0719:commonmark-ext-yaml-front-matter", version.ref = "feiyin0719-commonmark" }
+dxycw-markdown-renderer = { module = "io.github.dxycw:markdown-renderer", version.ref = "dxycw-markdown-renderer" }
+adamglin-markdown-compose = { module = "com.adamglin.compose.markdown:markdown-compose", version.ref = "adamglin-markdown" }
 ## ----------------------------------------------------------------
-jetbrains-markdown = { module = "org.jetbrains:markdown", version.ref = "jetbrains-markdown" }
-snipme-highlights = { module = "dev.snipme:highlights", version.ref = "snipme-highlights" }
-## ----------------------------------------------------------------
-dxycw-markdown = { module = "io.github.dxycw:markdown", version.ref = "dxycw-markdown" }
+dxycw-tyme = { module = "io.github.dxycw:tyme", version.ref = "dxycw-tyme" }
 ## ----------------------------------------------------------------
 kdroidfilter-composemediaplayer = { module = "io.github.kdroidfilter:composemediaplayer", version.ref = "kdroidfilter-composemediaplayer" }
 kdroidfilter-composemediaplayer-audio = { module = "io.github.kdroidfilter:composemediaplayer-audio", version.ref = "kdroidfilter-composemediaplayer" }
@@ -125,7 +113,6 @@ formdev-flatlafIntellijThemes = { module = "com.formdev:flatlaf-intellij-themes"
 #===============================================================
 
 # ios依赖库
-
 
 #===============================================================
 

@@ -34,10 +34,6 @@ compose.desktop {
             packageName = "中文开发包"
             packageVersion = "0.0.1"
 
-//            windows {
-//                iconFile.set(file("drawable/compose-multiplatform.xml"))
-//            }
-
             macOS {
                 packageVersion = "1.0.0" // 版本名必须填写“1.0.0”以上否则构建会失败
             }

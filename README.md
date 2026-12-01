@@ -14,7 +14,7 @@
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.dxycw/zwkfb?label=Maven%20Central&color=orange)](https://central.sonatype.com/artifact/io.github.dxycw/zwkfb)
 [![Kotlin](https://img.shields.io/badge/kotlin-v2.4.21-blue.svg?logo=kotlin)](http://kotlinlang.org)
-[![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-v1.13.0--beta02-blue)](https://github.com/JetBrains/compose-multiplatform)
+[![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-v1.13.0-blue)](https://github.com/JetBrains/compose-multiplatform)
 
 ![badge-android](http://img.shields.io/badge/platform-android-6EDB8D.svg?style=flat)
 ![badge-ios](http://img.shields.io/badge/platform-ios-CDCDCD.svg?style=flat)
@@ -32,29 +32,27 @@
 **1、在项目中添加依赖项的方法：**
 
 ```kotlin
-
 // 在项目的 build.gradle.kts 文件中添加依赖项
 kotlin {
     sourceSets {
         // 多平台，
         commonMain.dependencies {
             // 如果使用多平台 Jetpack Compose Multiplatform 项目，请添加以下依赖项
-            implementation("io.github.dxycw:zwkfb:0.5.1")
+            implementation("io.github.dxycw:zwkfb:0.5.2")
         }
     }
 }
-
 ```
 
 
 **2、目前可以使用的平台：**
 
-| 平台                              | 是否可用 |
+| 平台                              | 是否支持 |
 |-----------------------------------|----------|
-| Android                           | ✅️       |
-| Desktop (Windows, MacOS, Linux)   | ✅️       |
-| IOS (iosArm64, iosSimulatorArm64) | ✅️       |
-| Web (WasmJS, JS)                  | ✅️       |
+| Android                           | 已支持   |
+| Desktop (Windows, MacOS, Linux)   | 已支持   |
+| IOS (iosArm64, iosSimulatorArm64) | 已支持   |
+| Web (WasmJS, JS)                  | 已支持   |
 
 **3、打开本项目所有平台的[使用的依赖库](%E6%96%87%E6%A1%A3/%E4%BD%BF%E7%94%A8%E7%9A%84%E4%BE%9D%E8%B5%96%E5%BA%93.md)；**
 
@@ -64,6 +62,14 @@ kotlin {
 
 
 > [!CAUTION]
+>
+>* 项目>=0.5.2版本：
+>
+>   1、从本版本发布开始请使用 Jetpack Compose Multiplatform 的新项目模板；
+>
+>   2、修复 Desktop平台的Window函数的icon使用 painterResource("drawable/...")不能用报错，composeMultiplatform 的 1.13.0-rc01 版本修复；
+>
+>   3、请使用 composeMultiplatform 版本为 1.13.0以上的版本，否则web可能报错；
 >
 >* 项目>=0.5.0版本：
 >
@@ -89,6 +95,19 @@ kotlin {
 
 
 # 更新内容
+
+## 0.5.2
+
+* 优化 项目文档，完善使用方法、平台支持、依赖库等信息；
+* 更新 composeMultiplatform 版本为 1.13.0；
+* 更新 Multiplatform平台的 org.jetbrains.compose.material3:material3 依赖库版本为 1.13.0；
+* 更新 Multiplatform平台的 org.jetbrains.kotlinx:kotlinx-serialization-json 依赖库版本为 1.13.0；
+* 更新 Multiplatform平台的 io.github.ismoy:imagepickerkmp 依赖库版本为 1.1.9；
+* 修复 Desktop平台的 Window函数的icon使用 painterResource("drawable/...")不能用报错，composeMultiplatform 的 1.13.0-rc01 版本修复；
+* 添加 Multiplatform平台的 io.github.dxycw:tyme 依赖库版本为 1.0.0；
+* 添加 Multiplatform平台的 io.github.dxycw:markdown-renderer 依赖库版本为 1.0.0；
+* 删除 Multiplatform平台的 io.github.dxycw:markdown 依赖库；
+* 更新 logback 版本为 1.6.8；
 
 ## 0.5.1
 
