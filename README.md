@@ -13,7 +13,7 @@
 **一款强大的Kotlin多平台“zwkfb”中文开发包，适用于 Compose Multiplatform 的 Kotlin 多平台项目。**
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.dxycw/zwkfb?label=Maven%20Central&color=orange)](https://central.sonatype.com/artifact/io.github.dxycw/zwkfb)
-[![Kotlin](https://img.shields.io/badge/kotlin-v2.4.21-blue.svg?logo=kotlin)](http://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/kotlin-v2.5.0-blue.svg?logo=kotlin)](http://kotlinlang.org)
 [![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-v1.13.0-blue)](https://github.com/JetBrains/compose-multiplatform)
 
 ![badge-android](http://img.shields.io/badge/platform-android-6EDB8D.svg?style=flat)
@@ -38,7 +38,7 @@ kotlin {
         // 多平台，
         commonMain.dependencies {
             // 如果使用多平台 Jetpack Compose Multiplatform 项目，请添加以下依赖项
-            implementation("io.github.dxycw:zwkfb:0.5.2")
+            implementation("io.github.dxycw:zwkfb:0.5.3")
         }
     }
 }
@@ -94,7 +94,20 @@ kotlin {
 >   ```
 
 
-# 更新内容
+# 更新日志
+
+## 0.5.3
+
+* 优化 项目文档，完善使用方法、平台支持、依赖库等信息；
+* 添加 Multiplatform平台的 io.github.dxycw:network 依赖库版本为 1.0.0；
+* 添加 Multiplatform平台的 io.github.dxycw:markdown-commonmark 依赖库版本为 1.0.0；
+* 更新 Web的js平台的 org.jetbrains.kotlin-wrappers:kotlin-browser 依赖库版本为 2026.12.0；
+* 更新 kotlin 和 kotlinStdlib 版本为 2.5.0；
+* 更新 AGP 版本为 9.5.3；
+* 更新 Gradle 版本为 9.9.3；
+* 删除 Multiplatform平台的 io.ktor:ktor-client-core；
+* 删除 Multiplatform平台的 io.ktor:ktor-client-cio；
+* 删除 Android和Desktop平台的 io.ktor:ktor-client-okhttp；
 
 ## 0.5.2
 

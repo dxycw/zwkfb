@@ -69,10 +69,8 @@ kotlin {
                 // 是 Kotlin 官方的多平台 JSON 序列化库
                 exclude("org.jetbrains.kotlinx", "kotlinx-serialization-json")
 
-                // 是 Ktor HTTP 客户端的核心模块
-                exclude("io.ktor", "ktor-client-core")
-                // 是 Ktor HTTP 客户端的 CIO (Coroutine I/O) 引擎
-                exclude("io.ktor", "ktor-client-cio")
+//                // 是为 Compose Multiplatform 设计的网络库
+//                exclude("io.github.dxycw", "network")
 
                 // 是 MultiWeb —— 一个面向 Kotlin Multiplatform (KMP) 的原生 WebView 组件库。
                 exclude("io.github.generalio.multiweb", "webview-compose")
@@ -83,6 +81,9 @@ kotlin {
 //                // 如果注销掉，com.mikepenz的multiplatform-markdown-renderer不能用
 //                exclude("io.github.dxycw", "markdown-renderer")
 //
+//                // 是由 Adam Glin 开发的一个 Compose Multiplatform（KMP）Markdown 渲染库
+//                exclude("com.adamglin.compose.markdown", "markdown-compose")
+
 //                // 是 JetBrains 官方用 Kotlin 编写的 Markdown 解析库
 //                exclude("org.jetbrains", "markdown")
 //                // 是 Kotlin Multiplatform 语法高亮引擎
@@ -92,9 +93,6 @@ kotlin {
 //                exclude("com.adamglin.compose.markdown", "markdown-core")
 //                // 是由 Adam Glin 开发的一个 Compose Multiplatform（KMP）Markdown 渲染库
 //                exclude("com.adamglin.compose.markdown", "markdown-compose")
-//
-//                // 是 Kotlin Multiplatform 版本的 CommonMark Markdown 解析与渲染库
-//                exclude("io.github.feiyin0719", "commonmark")
 
                 //============================================================================
 
@@ -137,11 +135,6 @@ kotlin {
 //                exclude("com.formdev", "flatlaf-extras")
 //                // 是 FlatLaf 官方提供的 IntelliJ IDEA 主题包，包含 JetBrains 系列 IDE 的多种经典配色方案（如 Darcula、One Dark、Material 等），用于 Swing/JavaFX 桌面应用。
 //                exclude("com.formdev", "flatlaf-intellij-themes")
-
-                // ------------------Android 和 Desktop 平台：
-
-                // 是 Ktor HTTP 客户端的 Android 和 Desktop 引擎（Engine）
-                exclude("io.ktor", "ktor-client-okhttp")
 
             }
         }

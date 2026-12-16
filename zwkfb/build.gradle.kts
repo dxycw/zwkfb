@@ -69,6 +69,7 @@ kotlin {
     }
 
     sourceSets {
+
         commonMain {
             dependencies {
                 implementation(libs.kotlin.stdlib)
@@ -111,10 +112,8 @@ kotlin {
 
                 //===================================================================
 
-                // 是 Ktor HTTP 客户端的核心模块
-                api(libs.ktor.client.core)
-                // 是 Ktor HTTP 客户端的 CIO (Coroutine I/O) 引擎
-                api(libs.ktor.client.cio)
+                // 是为 Compose Multiplatform 设计的网络库
+                api(libs.dxycw.network)
 
                 // 是 MultiWeb —— 一个面向 Kotlin Multiplatform (KMP) 的原生 WebView 组件库。
                 api(libs.generalio.multiweb)
@@ -136,6 +135,9 @@ kotlin {
 
                 // 是一个为 Compose Multiplatform 设计的 Markdown 解析器，它能让开发者用一套代码在多平台现 Markdown 解析功能。
                 api(libs.dxycw.markdown.renderer)
+
+                // 是一个为 Compose Multiplatform 设计的 Markdown commonmark解析器，它能让开发者用一套代码在多平台现 Markdown 解析功能。
+                api(libs.dxycw.markdown.commonmark)
 
                 // 是一个专为“流式输出”场景设计的 Kotlin Multiplatform Markdown 渲染库。它的核心使命非常聚焦：高效、增量地渲染像 LLM 聊天回复那样，以“仅追加”（append-only）方式到达的 Markdown 文本。
                 api(libs.adamglin.markdown.compose)
@@ -197,11 +199,6 @@ kotlin {
                 api(libs.androidx.activity.compose)
                 // 是 Kotlin 协程（Coroutines）的核心库
                 api(libs.kotlinx.coroutinesAndroid)
-
-                //===================================================================
-
-                // 是 Ktor HTTP 客户端的 Android 引擎（Engine）
-                api(libs.ktor.client.okhttp)
 
                 //===================================================================
 
@@ -315,11 +312,6 @@ kotlin {
 ////            implementation("org.jetbrains.jewel:jewel-markdown-int-ui-standalone-styling:0.34.0-253.32098.37")
 //                // 是 IntelliJ 平台的图标资源库
 //                api("com.jetbrains.intellij.platform:icons:261.22158.291")
-
-                //===================================================================
-
-                // 是 Ktor HTTP 客户端的 Desktop 引擎（Engine）
-                api(libs.ktor.client.okhttp)
 
                 //===================================================================
 
